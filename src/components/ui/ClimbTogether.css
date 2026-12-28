@@ -1,0 +1,68 @@
+.climb {
+  position: relative;
+  overflow: hidden;
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 96px 20px;
+  background: #e2582f;
+  color: #fff4ea;
+  text-align: center;
+}
+.climb-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.climb-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 14 12;
+  opacity: .55;
+  animation: climb-flow 1.6s linear infinite;
+}
+.climb-line.you { stroke: #ffb38a; }
+.climb-line.us  { stroke: #e2582f; }
+.climb-dot.you  { fill: #ffd2b8; }
+.climb-dot.us   { fill: #ff6a3d; }
+
+.climb-goal {
+  fill: #ffd27a;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: climb-pulse 2s ease-in-out infinite;
+}
+
+.climb-content { position: relative; max-width: 680px; }
+.climb h2 { font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.1; margin: 0 0 20px; color: #fff4ea; }
+.climb p  { font-size: 1.1rem; line-height: 1.7; margin: 0 0 36px; color: #fff4ea; }
+
+.climb-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.climb-btn {
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid #ffb38a;
+}
+.climb-btn.solid { background: #ffb38a; color: #2b1714; }
+.climb-btn.ghost { color: #fff4ea; }
+
+@keyframes climb-flow  { to { stroke-dashoffset: -26; } }
+@keyframes climb-pulse { 50% { transform: scale(1.5); opacity: .6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .climb-line, .climb-goal { animation: none; }
+  .climb-dot { display: none; }
+}
+
+.climb { background: #2b1410; }
+.climb h2, .climb p { color: #ffffff; }
+
+.climb-line { opacity: 1; }
+.climb-line.you { stroke: #ffd2b0; }
+.climb-line.us  { stroke: #ff7a3d; }
+.climb-dot.you  { fill: #ffffff; }
+.climb-dot.us   { fill: #ff7a3d; }
+.climb-goal     { fill: #ffc266; }
+
+.climb-btn { border-color: #ffd2b0; }
+.climb-btn.solid { background: #ff7a3d; color: #2b1410; }
+.climb-btn.ghost { color: #ffffff; }

@@ -1,0 +1,6 @@
+{
+  "name": "AltAc by Parallel",
+  "description": "Alternate Academy in a Gurukul Way by Alternate Tech — zero upfront fees, hands-on mentorship, and a transparent Guru Dakshina model capped under 10%.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
