@@ -315,7 +315,7 @@ const IDS = {
 const img = (name) => `https://images.unsplash.com/photo-${IDS[name]}?auto=format&fit=crop&w=1400&q=75`;
 
 const SECTIONS = [
-  ["Discover", "Discover What Inspires You.", "Explore technologies and find the path that excites you.", ["Explore fields", "Find your interest"], CircleReveal, "discover", "aspect-square"],
+  ["Discover", "Discover What Inspires You.", "Explore technologies and find the path that excites you.", ["Explore fields", "Find your interest"], CircleReveal, "discover", "aspect-[4/3]"],
   ["Learn", "Learn Beyond the Classroom.", "Learn, code and collaborate with people around you.", ["Guided practice", "Team learning"], CurtainReveal, "learn", "aspect-[4/3]"],
   ["Build", "Turn Knowledge Into Real Experience.", "Apply your skills by building real-world projects.", ["Real projects", "Feedback", "Portfolio"], DiagonalReveal, "build", "aspect-[4/3]"],
   ["Earn", "Build Skills. Create Opportunities.", "Prepare for jobs, paid internships and freelance work.", ["Interview preparation", "Freelancing skills"], HorizontalReveal, "earn", "aspect-[4/3]"],
@@ -380,7 +380,6 @@ export default function HowItWorksPage() {
 
       {SECTIONS.map(([label, title, text, points, Image, file, ratio], i) => (
         <section key={label} className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 md:grid-cols-5 md:py-32">
-          <span aria-hidden className="blob absolute right-10 top-10 h-24 w-24 rounded-full bg-gradient-to-br from-orange-300 to-[#F97316] opacity-60 blur-xl" />
           <div className={`copy md:col-span-2 ${i % 2 ? "md:order-2" : ""}`}>
             <p className="font-semibold uppercase tracking-widest text-[#F97316]">0{i + 1} {label}</p>
             <h2 className="mt-3 font-serif text-4xl font-bold md:text-5xl">{title}</h2>
@@ -425,8 +424,6 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
-
-      <ParallaxImage src={img("footer-strip")} alt="" className="relative h-48 md:h-72" />
     </main>
   );
 }

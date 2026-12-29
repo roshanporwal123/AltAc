@@ -66,3 +66,39 @@
 .climb-btn { border-color: #ffd2b0; }
 .climb-btn.solid { background: #ff7a3d; color: #2b1410; }
 .climb-btn.ghost { color: #ffffff; }
+
+/* ===== Responsive: S, M, L ===== */
+.climb { position: relative; overflow: hidden; }
+.climb .climb-content { position: relative; z-index: 1; text-align: center; }
+.climb .climb-content h2 { font-size: clamp(1.75rem, 5vw, 3.5rem); line-height: 1.2; }
+.climb .climb-content p { font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.6; }
+.climb .climb-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.climb .climb-btn { box-sizing: border-box; text-align: center; }
+
+/* S aur M: lines neeche, content ke upar nahi */
+@media (max-width: 1024px) {
+  .climb { height: auto; min-height: auto; padding: 72px 24px 240px; }
+  .climb .climb-bg {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    pointer-events: none;
+  }
+  .climb .climb-content { width: 100%; max-width: 640px; margin: 0 auto; padding: 0; }
+}
+
+/* S: mobile */
+@media (max-width: 640px) {
+  .climb { padding: 56px 20px 190px; }
+  .climb .climb-bg { height: 170px; }
+  .climb .climb-actions { flex-direction: column; align-items: center; }
+  .climb .climb-btn { width: 100%; max-width: 300px; margin: 0; padding: 14px 16px; }
+}
+
+/* L: 1025px se upar */
+@media (min-width: 1025px) {
+  .climb .climb-content { max-width: 760px; margin-left: auto; margin-right: auto; }
+}

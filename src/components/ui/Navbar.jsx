@@ -115,7 +115,7 @@ export default function Navbar() {
                 : 'bg-white border-[#172554]/10'
             }`}
           >
-            {NAV_LINKS.map((item) => {
+            {/* {NAV_LINKS.map((item) => {
               const isActive = pathname === item.to;
               return (
                 <Link
@@ -130,7 +130,23 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               );
-            })}
+            })} */}
+            {NAV_LINKS.map((item) => {
+            const isActive = pathname === item.to;
+           return (
+          <Link
+             key={item.to}
+             to={item.to}
+             className={`py-3 text-base font-semibold border-b !opacity-100 ${
+             isDarkRoute
+               ? `border-white/10 ${isActive ? '!text-[#FB923C]' : '!text-white'}`
+               : `border-stone-200 ${isActive ? '!text-[#C2410C]' : '!text-[#0F172A]'}`
+            }`}
+          >
+          {item.label}
+          </Link>
+         );
+         })}
             <Link
               to="/contact"
               className="mt-4 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#315FEA] to-[#7357E8] px-6 py-3 text-sm font-medium text-white"
